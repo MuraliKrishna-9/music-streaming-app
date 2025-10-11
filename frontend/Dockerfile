@@ -21,8 +21,8 @@ WORKDIR /usr/share/nginx/html
 # Copy build output
 COPY --from=build /app/build .
 
-# Copy custom Nginx config (optional but recommended for React Router)
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Copy custom Nginx config (enables /api proxy and SPA routing)
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Expose Nginx's default port
 EXPOSE 80

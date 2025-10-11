@@ -1,21 +1,15 @@
 import React, { useEffect, useState } from "react";
-
-const API_URL = process.env.REACT_APP_API_URL || "http://localhost:8081/api/tracks";
+import api from "../services/api";
 
 function TrackList() {
   const [tracks, setTracks] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(API_URL)
+    api
+      .get("/tracks")
       .then((res) => {
-        if (!res.ok) {
-          throw new Error("Failed to fetch tracks");
-        }
-        return res.json();
-      })
-      .then((data) => {
-        setTracks(data);
+        setTracks(res.data);
         setLoading(false);
       })
       .catch((err) => {
